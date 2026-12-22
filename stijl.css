@@ -5,7 +5,7 @@ body{margin:0;background:var(--achter);color:var(--tekst);font-family:-apple-sys
 header{background:#fff;border-bottom:1px solid var(--lijn)}
 header .vak{padding:14px 20px;font-size:15px;color:var(--grijs)}
 header b{color:var(--tekst)}
-main{padding:32px 0 24px}
+main.vak{padding:32px 20px 24px}
 h1{hyphens:auto;overflow-wrap:break-word;font-size:clamp(28px,7vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
 h2{font-size:20px;margin:30px 0 10px}
 .intro{font-size:19px;margin:0 0 8px}
@@ -20,5 +20,5 @@ li{margin-bottom:6px}
 .knop[hidden]{display:none}
 .na{background:#e9f3ee;border-radius:10px;padding:16px;font-size:17px}
 .na[hidden]{display:none}
-footer{color:var(--grijs);font-size:14px;padding:12px 0 44px}
+footer.vak{color:var(--grijs);font-size:14px;padding:12px 20px 44px}
 footer p{margin:0 0 8px}
