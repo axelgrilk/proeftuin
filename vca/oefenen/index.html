@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCA Basis oefenen</title>
+<style>
+:root{--accent:#c2410c;--accent-zacht:#fdf0e8;--tekst:#1d2329;--grijs:#5b6670;--lijn:#dde2e6;--achter:#f6f7f8;--goed:#1f7a4d;--goed-zacht:#e6f4ec;--fout:#b3261e;--fout-zacht:#fbeaea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--achter);color:var(--tekst);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--lijn)}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.merk{font-weight:700;letter-spacing:-.01em}
+.merk span{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin-right:8px;vertical-align:1px}
+main.wrap{padding:28px 20px 60px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:20px;margin:28px 0 12px}
+p.sub{color:var(--grijs);margin:0 0 24px}
+.kaart{background:#fff;border:1px solid var(--lijn);border-radius:10px;padding:20px;margin-bottom:14px}
+.kaart h3{margin:0 0 4px;font-size:19px}
+.kaart p{margin:0 0 14px;color:var(--grijs);font-size:16px}
+button{font:inherit;cursor:pointer}
+.knop{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:600}
+.knop:focus-visible,.optie:focus-visible,.chip:focus-visible,.licht:focus-visible{outline:3px solid #1d2329;outline-offset:2px}
+.licht{background:#fff;color:var(--tekst);border:1px solid var(--lijn);border-radius:8px;padding:10px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{background:#fff;border:1px solid var(--lijn);border-radius:999px;padding:6px 12px;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--accent-zacht);border-color:var(--accent);color:var(--tekst);font-weight:600}
+.balk{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--grijs);margin-bottom:10px}
+.voortgang{height:6px;background:var(--lijn);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.voortgang i{display:block;height:100%;background:var(--accent)}
+.onderwerp{font-size:14px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.vraag{font-size:21px;font-weight:600;line-height:1.4;margin:0 0 18px}
+.optie{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--lijn);border-radius:10px;padding:14px 16px;margin-bottom:10px;color:var(--tekst)}
+.optie b{display:inline-block;width:28px;color:var(--grijs)}
+.optie[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-zacht)}
+.optie.goed{border-color:var(--goed);background:var(--goed-zacht)}
+.optie.fout{border-color:var(--fout);background:var(--fout-zacht)}
+.uitleg{border-left:4px solid var(--goed);background:#fff;padding:12px 16px;border-radius:0 8px 8px 0;margin:6px 0 18px;font-size:16px}
+.uitleg.fout{border-color:var(--fout)}
+.rij{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.klok{font-variant-numeric:tabular-nums;font-weight:600;color:var(--tekst)}
+.uitslag{font-size:44px;font-weight:700;letter-spacing:-.02em;margin:0}
+.label{display:inline-block;border-radius:6px;padding:3px 10px;font-weight:600;font-size:15px}
+.label.goed{background:var(--goed-zacht);color:var(--goed)}
+.label.fout{background:var(--fout-zacht);color:var(--fout)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:8px 0;border-bottom:1px solid var(--lijn)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.terug{font-size:16px}
+.terug .kaart p{color:var(--tekst)}
+footer.wrap{color:var(--grijs);font-size:14px;padding:8px 20px 40px}
+.verborgen{display:none}
+</style><style>.prijs{font-size:32px;font-weight:700;margin:0}.per{color:var(--grijs);margin:0 0 12px;font-size:15px}[data-prijsblok] .knop{width:100%;padding:15px}[data-prijsblok] p.per{margin-bottom:12px}.na{background:var(--accent-zacht);border-radius:8px;padding:14px;font-size:16px}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header><div class="wrap"><div class="merk"><span></span>VCA Basis oefenen</div><button class="licht" id="voorlees" aria-pressed="false" title="Laat de vraag voorlezen">Voorlezen: uit</button></div></header>
+<main class="wrap" id="app"></main><template id="aanbod"><div class="kaart" data-prijsblok><h3>Meer oefenen? Het volledige pakket</h3><p class="prijs">€ 14,95</p><p class="per">eenmalig, inclusief btw</p><button type="button" class="knop" data-koop>Ik wil dit voor € 14,95</button><div class="na" data-na hidden tabindex="-1"><strong>Eerlijk gezegd: dit is nog niet te koop.</strong><br>Je klik telt anoniem mee. Bij genoeg belangstelling gaan we het maken. Je betaalt niets. We vragen geen gegevens. De 40 gratis vragen blijven gewoon werken.</div></div></template><section class="wrap" id="onder"><div class="kaart" data-prijsblok><h3>Meer oefenen? Het volledige pakket</h3><p class="prijs">€ 14,95</p><p class="per">eenmalig, inclusief btw</p><button type="button" class="knop" data-koop>Ik wil dit voor € 14,95</button><div class="na" data-na hidden tabindex="-1"><strong>Eerlijk gezegd: dit is nog niet te koop.</strong><br>Je klik telt anoniem mee. Bij genoeg belangstelling gaan we het maken. Je betaalt niets. We vragen geen gegevens. De 40 gratis vragen blijven gewoon werken.</div></div></section>
+<footer class="wrap"><p>Eigen oefenvragen, geen officiële examenvragen. Nog niet door een docent nagekeken. Niet verbonden aan SSVV of een examenbureau.</p><p>Dit is een onafhankelijke proef om te zien of er vraag naar is.</p><p>We tellen anoniem bezoeken en klikken (GoatCounter). Geen cookies, geen namen, geen e-mailadressen.</p></footer>
+<script>
+const CFG = {"sleutel": "vca-oefen-v1", "kop": "Oefen voor je VCA Basis-examen", "intro": "40 gratis vragen over de onderwerpen van B-VCA.", "examenNaam": "Proefexamen", "examenUitleg": "40 vragen, 60 minuten. Je slaagt bij 65% goed (26 vragen). De uitleg zie je aan het eind.", "examenVragen": 40, "examenMinuten": 60, "slaaggrens": 0.65};
+const VRAGEN = [{"o": "Wetgeving", "v": "Wie is volgens de Arbowet in de eerste plaats verantwoordelijk voor veilig werken in een bedrijf?", "a": ["De werkgever", "De werknemer", "De Nederlandse Arbeidsinspectie"], "u": "De werkgever moet zorgen voor veilige arbeidsomstandigheden. Werknemers moeten wel meewerken, bijvoorbeeld door voorschriften te volgen en PBM goed te gebruiken."}, {"o": "Wetgeving", "v": "Je ziet dat een collega in direct, ernstig gevaar komt als het werk doorgaat. Wat mag je volgens de Arbowet doen?", "a": ["Het werk onderbreken en het gevaar direct melden", "Doorwerken en het na afloop melden", "Alleen je eigen werk stoppen en verder niets zeggen"], "u": "Bij ernstig gevaar dat direct dreigt, mag een werknemer het werk onderbreken (stilleggingsrecht). Meld het meteen aan je leidinggevende."}, {"o": "Wetgeving", "v": "Wie betaalt de persoonlijke beschermingsmiddelen (PBM) die je voor je werk nodig hebt?", "a": ["De werkgever", "Jijzelf, je krijgt het terug via de belasting", "De helft jij, de helft de werkgever"], "u": "PBM die nodig zijn voor het werk krijg je kosteloos van de werkgever."}, {"o": "Wetgeving", "v": "Welke plicht heeft een werknemer volgens de Arbowet?", "a": ["Gevaren die hij ziet melden aan de leidinggevende", "Zelf een risico-inventarisatie (RI&E) maken", "Zelf zijn PBM kopen"], "u": "Een werknemer moet zorgvuldig werken, voorschriften volgen, PBM goed gebruiken en gevaren melden."}, {"o": "Wetgeving", "v": "Welke instantie houdt in Nederland toezicht op de naleving van de Arbowet?", "a": ["De Nederlandse Arbeidsinspectie", "De gemeente", "De brandweer"], "u": "De Nederlandse Arbeidsinspectie controleert of bedrijven zich aan de arboregels houden en kan boetes geven of werk stilleggen."}, {"o": "Gevaren en risico's", "v": "Wat is de juiste volgorde van maatregelen tegen een gevaar (de arbeidshygiënische strategie)?", "a": ["Bron aanpakken, collectieve maatregelen, individuele maatregelen, PBM", "PBM, individuele maatregelen, collectieve maatregelen, bron aanpakken", "Collectieve maatregelen, PBM, bron aanpakken, individuele maatregelen"], "u": "Eerst het gevaar bij de bron wegnemen. Lukt dat niet, dan maatregelen voor iedereen (zoals een hekwerk), dan maatregelen per persoon en pas als laatste PBM."}, {"o": "Gevaren en risico's", "v": "Wat doe je bij een LMRA (Laatste Minuut Risico Analyse)?", "a": ["Vlak voor de start op de werkplek controleren of je veilig kunt beginnen", "Na afloop van het werk opschrijven wat er misging", "Een keer per jaar de risico's van het hele bedrijf in kaart brengen"], "u": "Een LMRA doe je zelf, vlak voor je begint, op de plek zelf. Twijfel je of is het niet veilig: niet beginnen en melden."}, {"o": "Gevaren en risico's", "v": "Waarom meld je ook een bijna-ongeval?", "a": ["Zodat de oorzaak wordt weggenomen voordat er wel iemand gewond raakt", "Omdat het anders van je loon wordt afgetrokken", "Dat hoeft niet, er is niemand gewond geraakt"], "u": "Bijna-ongevallen komen veel vaker voor dan ongevallen. Door ze te melden en te onderzoeken kun je een echt ongeval voorkomen."}, {"o": "Gevaren en risico's", "v": "Welke kleur heeft een gebodsbord, zoals 'gehoorbescherming verplicht'?", "a": ["Blauw", "Geel", "Groen"], "u": "Blauw is gebod (dit moet), rood is verbod of brandbestrijding, geel is waarschuwing en groen is redding of veilige situatie."}, {"o": "Gevaren en risico's", "v": "Wat betekent een groen bord met een witte rennende man?", "a": ["Nooduitgang of vluchtweg", "Hier is rennen verplicht", "Verzamelplaats voor de pauze"], "u": "Groene borden wijzen de weg naar veiligheid: nooduitgangen, vluchtwegen, EHBO en verzamelplaatsen."}, {"o": "Ongevallen", "v": "Wanneer moet de werkgever een arbeidsongeval melden bij de Nederlandse Arbeidsinspectie?", "a": ["Als het slachtoffer overlijdt, blijvend letsel heeft of in het ziekenhuis wordt opgenomen", "Alleen als het slachtoffer overlijdt", "Bij elke kleine snijwond"], "u": "Ernstige ongevallen (dodelijk, blijvend letsel of ziekenhuisopname) moet de werkgever direct melden."}, {"o": "Ongevallen", "v": "Bij een ongeval: wat doe je als eerste?", "a": ["Zorgen dat jij en anderen niet zelf in gevaar komen", "Het slachtoffer meteen verplaatsen", "Eerst een foto maken voor het rapport"], "u": "Eerst de eigen veiligheid en die van omstanders. Daarna hulp inschakelen en het slachtoffer helpen."}, {"o": "Ongevallen", "v": "Wat is het algemene alarmnummer in Nederland bij direct levensgevaar?", "a": ["112", "0900-8844", "911"], "u": "112 bel je bij spoed. Volg op het terrein ook de interne alarmprocedure van het bedrijf."}, {"o": "Gevaarlijke stoffen", "v": "Waar vind je de gevaren van een stof en wat je moet doen bij morsen of contact?", "a": ["In het veiligheidsinformatieblad (VIB)", "Op de factuur van de leverancier", "In de RI&E van een ander bedrijf"], "u": "Het veiligheidsinformatieblad geeft de gevaren, de nodige PBM, eerste hulp en wat te doen bij lekkage."}, {"o": "Gevaarlijke stoffen", "v": "Wat betekent een pictogram met een doodshoofd in een rode ruit?", "a": ["De stof is acuut giftig", "De stof is licht ontvlambaar", "De stof is schadelijk voor het milieu"], "u": "Het doodshoofd staat voor acute giftigheid. Al een kleine hoeveelheid kan ernstige schade of de dood veroorzaken."}, {"o": "Gevaarlijke stoffen", "v": "Wat is een grenswaarde van een stof?", "a": ["De hoogste concentratie in de lucht waaraan je tijdens het werk mag worden blootgesteld", "De hoeveelheid die je op de werkplek mag opslaan", "De temperatuur waarbij de stof gaat branden"], "u": "De grenswaarde geeft aan hoeveel van een stof maximaal in de ingeademde lucht mag zitten, gemiddeld over een werkdag of een korte periode."}, {"o": "Gevaarlijke stoffen", "v": "Je vindt bij het slopen materiaal waarvan je denkt dat het asbest is. Wat doe je?", "a": ["Stoppen, de plek afzetten en het melden", "Het voorzichtig in een vuilniszak doen", "Het nat maken en doorwerken"], "u": "Asbest mag alleen door een gecertificeerd bedrijf worden verwijderd. Stop direct en meld het."}, {"o": "Brand en explosie", "v": "Welke drie dingen zijn nodig voor brand?", "a": ["Brandbare stof, zuurstof en voldoende hoge temperatuur", "Brandbare stof, water en zuurstof", "Zuurstof, stikstof en een vonk"], "u": "Dit is de branddriehoek. Haal je een van de drie weg, dan stopt de brand."}, {"o": "Brand en explosie", "v": "Een pan met olie in de kantine staat in brand. Wat doe je?", "a": ["Een deksel of blusdeken erop en het vuur uitzetten", "Er water op gooien", "De pan snel naar buiten dragen"], "u": "Water op brandende olie veroorzaakt een steekvlam. Zuurstof afsluiten met een deksel of blusdeken."}, {"o": "Brand en explosie", "v": "Welk blusmiddel is geschikt voor een brand in een elektrische schakelkast?", "a": ["Een koolzuursneeuwblusser (CO2)", "Een emmer water", "Een schuimblusser met water"], "u": "CO2 geleidt geen stroom en laat geen resten achter. Water en schuim geleiden stroom en zijn daar gevaarlijk."}, {"o": "Brand en explosie", "v": "Wat betekent de onderste explosiegrens (LEL) van een gas?", "a": ["Onder dit gehalte in de lucht is het mengsel te arm om te ontploffen", "Boven dit gehalte kan het gas niet meer ontploffen", "De temperatuur waarbij het gas vanzelf ontbrandt"], "u": "Tussen de onderste en de bovenste explosiegrens kan een gas-luchtmengsel ontploffen. Gasmetingen waarschuwen ruim onder de LEL."}, {"o": "Brand en explosie", "v": "Hoe sla je gasflessen veilig op?", "a": ["Rechtop en vastgezet, zodat ze niet kunnen omvallen", "Liggend op de grond, dan rollen ze niet weg", "In een afgesloten kast zonder ventilatie"], "u": "Gasflessen staan rechtop en vastgezet, op een goed geventileerde plek, uit de zon en weg van warmtebronnen."}, {"o": "Werkplek en PBM", "v": "Waarom moeten vluchtwegen en nooduitgangen altijd vrij zijn?", "a": ["Zodat iedereen bij brand of gevaar snel naar buiten kan", "Zodat de schoonmaker er langs kan", "Omdat de verzekering dat vraagt voor de auto's"], "u": "Spullen in een vluchtweg kunnen levens kosten bij brand. Ook een nooduitgang mag nooit op slot of geblokkeerd zijn."}, {"o": "Werkplek en PBM", "v": "Wat zegt de CE-markering op een persoonlijk beschermingsmiddel?", "a": ["Het voldoet aan de Europese eisen voor dat soort middel", "Het is in Nederland gemaakt", "Het is gratis"], "u": "PBM moeten CE-gemarkeerd zijn. Dat betekent dat ze aan de Europese veiligheidseisen voldoen."}, {"o": "Werkplek en PBM", "v": "Vanaf welk geluidsniveau moet je gehoorbescherming dragen?", "a": ["Vanaf 85 dB(A)", "Vanaf 60 dB(A)", "Pas vanaf 100 dB(A)"], "u": "Vanaf 80 dB(A) moet de werkgever gehoorbescherming beschikbaar stellen. Vanaf 85 dB(A) is dragen verplicht."}, {"o": "Werkplek en PBM", "v": "Je beschermkap van de haakse slijper zit in de weg. Wat doe je?", "a": ["De kap laten zitten en de slijper gebruiken zoals bedoeld", "De kap eraf halen en goed opletten", "De kap eraf halen en een veiligheidsbril dragen"], "u": "Beveiligingen van gereedschap en machines mag je nooit verwijderen of buiten werking zetten."}, {"o": "Elektriciteit", "v": "Waarom is een aardlekschakelaar belangrijk?", "a": ["Hij schakelt de stroom uit als er stroom weglekt, bijvoorbeeld via een persoon", "Hij voorkomt dat de lamp knippert", "Hij zorgt dat het gereedschap harder draait"], "u": "Een aardlekschakelaar meet of er stroom weglekt en schakelt dan heel snel uit. Dat kan een elektrocutie voorkomen."}, {"o": "Elektriciteit", "v": "Wat betekent het symbool van twee vierkantjes in elkaar op elektrisch gereedschap?", "a": ["Het gereedschap is dubbel geïsoleerd", "Het gereedschap is waterdicht", "Het gereedschap werkt op een accu"], "u": "Twee vierkantjes in elkaar staat voor dubbele isolatie (klasse II). Er is dan geen randaarde nodig."}, {"o": "Elektriciteit", "v": "Je snoer van de boormachine is beschadigd. Wat doe je?", "a": ["Niet meer gebruiken en het laten repareren door een deskundige", "Er isolatietape om doen en verder werken", "Doorwerken als het nog werkt"], "u": "Beschadigd elektrisch gereedschap gebruik je niet. Meld het en laat een deskundige het repareren of vervangen."}, {"o": "Elektriciteit", "v": "Iemand staat onder stroom en kan niet loslaten. Wat doe je als eerste?", "a": ["De stroom uitschakelen", "De persoon vastpakken en lostrekken", "Water over de persoon gooien"], "u": "Raak het slachtoffer niet aan zolang er stroom op staat, anders word je zelf ook geraakt. Eerst de stroom eraf."}, {"o": "Werken op hoogte", "v": "Vanaf welke valhoogte zijn maatregelen tegen vallen in elk geval verplicht?", "a": ["2,5 meter", "5 meter", "1 meter"], "u": "Vanaf 2,5 meter moeten er maatregelen zijn. Bij bijzondere gevaren, zoals vallen in water of op uitstekende delen, ook al lager."}, {"o": "Werken op hoogte", "v": "Hoe zet je een enkele ladder goed neer?", "a": ["Onder een hoek van ongeveer 75 graden, minstens 1 meter boven het opstappunt uitstekend", "Zo steil mogelijk, bijna rechtop", "Onder een hoek van 45 graden voor extra stevigheid"], "u": "De juiste hoek is ongeveer 75 graden. Laat de ladder minstens 1 meter boven de plek uitsteken waar je op- of afstapt."}, {"o": "Werken op hoogte", "v": "Wat betekent een rode steigerkaart bij de toegang van een steiger?", "a": ["De steiger is niet goedgekeurd: je mag er niet op", "De steiger is goedgekeurd voor zwaar werk", "Je mag erop als je een harnas draagt"], "u": "Groen betekent goedgekeurd voor gebruik. Rood betekent niet betreden."}, {"o": "Werken op hoogte", "v": "Je staat in de werkbak van een hoogwerker met een knikarm. Wat is verplicht?", "a": ["Een harnas dragen dat is vastgemaakt aan het ankerpunt in de bak", "Een helm is genoeg", "Niets, de bak heeft een leuning"], "u": "Bij een giek- of knikarmhoogwerker kun je bij een schok uit de bak worden geslingerd. Daarom een harnas, vastgemaakt in de bak."}, {"o": "Hijsen", "v": "Wat is de belangrijkste regel bij hijswerk?", "a": ["Nooit onder een hangende last lopen of staan", "Altijd zo snel mogelijk hijsen", "De last met de hand meesturen onder de haak"], "u": "Een last kan altijd vallen. Blijf daarom buiten het gebied onder en naast de last."}, {"o": "Hijsen", "v": "Wie geeft de kraanmachinist tijdens het hijsen de tekens?", "a": ["Eén vooraf aangewezen persoon", "Iedereen die iets ziet", "De machinist kijkt zelf, tekens zijn niet nodig"], "u": "Eén aangewezen persoon geeft de tekens, zodat er geen verwarring ontstaat. Alleen een stopteken mag iedereen geven."}, {"o": "Besloten ruimten", "v": "Wat moet er gebeuren voordat je een besloten ruimte, zoals een tank, in gaat?", "a": ["Een gasmeting en een werkvergunning, met een mangatwacht buiten", "Even ruiken of het fris is", "Een collega binnen laten wachten"], "u": "In een besloten ruimte kan te weinig zuurstof, een giftig of een explosief gas zijn. Altijd meten, een vergunning en een wacht buiten."}, {"o": "Besloten ruimten", "v": "Wat is de taak van de mangatwacht?", "a": ["Buiten blijven, contact houden en alarm slaan als er iets misgaat", "Naar binnen gaan om te helpen bij het werk", "De gasmeting na afloop afmelden"], "u": "De mangatwacht blijft altijd buiten en gaat bij een noodgeval niet zelf naar binnen zonder de juiste bescherming maar slaat alarm."}, {"o": "Fysieke belasting", "v": "Hoe til je een zware doos zo goed mogelijk?", "a": ["Met gebogen knieën, rechte rug en de last dicht bij je lichaam", "Met gestrekte benen en een gebogen rug", "Met een draai in je rug, dat gaat sneller"], "u": "Til vanuit je benen, houd je rug recht en de last dicht tegen je lichaam. Gebruik hulpmiddelen waar dat kan."}, {"o": "Fysieke belasting", "v": "Wat is het gevolg van langdurig werken met trillend gereedschap zonder maatregelen?", "a": ["Schade aan bloedvaten en zenuwen in handen en armen", "Beter gehoor", "Geen gevolgen, trillen is onschuldig"], "u": "Trillingen kunnen witte vingers en zenuwschade veroorzaken. Beperk de duur, gebruik trillingsarm gereedschap en neem pauzes."}];
+const app = document.getElementById('app');
+let st = null, klokTimer = null, voorlezen = false;
+const ONDERWERPEN = [...new Set(VRAGEN.map(v => v.o))];
+const LETTERS = ['A','B','C','D'];
+const opslag = {
+  lees(){ try { return JSON.parse(localStorage.getItem(CFG.sleutel)) || {pogingen:[]} } catch(e){ return {pogingen:[]} } },
+  schrijf(d){ try { localStorage.setItem(CFG.sleutel, JSON.stringify(d)) } catch(e){} }
+};
+function hussel(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a }
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) }
+function spreek(t){ if(!voorlezen || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='nl-NL'; u.rate=.92; speechSynthesis.speak(u) }
+document.getElementById('voorlees').onclick = e => { voorlezen=!voorlezen; e.target.setAttribute('aria-pressed', voorlezen); e.target.textContent='Voorlezen: '+(voorlezen?'aan':'uit'); if(!voorlezen && 'speechSynthesis' in window) speechSynthesis.cancel() };
+
+function start(){
+  document.getElementById('onder').hidden=false;
+  clearInterval(klokTimer);
+  const d = opslag.lees(); const laatste = d.pogingen.slice(-1)[0];
+  let gekozen = new Set(ONDERWERPEN);
+  app.innerHTML = `
+    <h1>${CFG.kop}</h1><p class="sub">${CFG.intro}</p>
+    <div class="kaart"><h3>${CFG.examenNaam}</h3><p>${CFG.examenUitleg}</p><button class="knop" id="examen">Start ${CFG.examenNaam.toLowerCase()}</button></div>
+    <div class="kaart"><h3>Oefenen per onderwerp</h3><p>Na elke vraag zie je meteen het goede antwoord met uitleg.</p>
+      <div class="chips" id="chips">${ONDERWERPEN.map(o=>`<button class="chip" aria-pressed="true" data-o="${esc(o)}">${esc(o)} (${VRAGEN.filter(v=>v.o===o).length})</button>`).join('')}</div>
+      <button class="knop" id="oefen">Start met oefenen</button></div>
+    ${laatste ? `<p class="sub">Laatste ${esc(laatste.soort)}: ${laatste.goed} van ${laatste.totaal} goed (${laatste.datum}).</p>` : ''}`;
+  app.querySelectorAll('.chip').forEach(c => c.onclick = () => { const o=c.dataset.o; if(gekozen.has(o)){ if(gekozen.size>1){ gekozen.delete(o); c.setAttribute('aria-pressed','false') } } else { gekozen.add(o); c.setAttribute('aria-pressed','true') } });
+  document.getElementById('examen').onclick = () => begin('examen', VRAGEN);
+  document.getElementById('oefen').onclick = () => begin('oefenen', VRAGEN.filter(v=>gekozen.has(v.o)));
+}
+
+function begin(soort, bron){
+  const set = hussel(bron).slice(0, soort==='examen' ? CFG.examenVragen : bron.length).map(v => {
+    const volgorde = hussel([0,1,2].slice(0, v.a.length));
+    return {...v, volgorde};
+  });
+  st = {soort, set, i:0, antw:Array(set.length).fill(null), eind: soort==='examen' && CFG.examenMinuten ? Date.now()+CFG.examenMinuten*60000 : null};
+  if(st.eind){ klokTimer = setInterval(tik, 1000) }
+  toon();
+}
+function tik(){ const el=document.getElementById('klok'); const rest=Math.max(0, st.eind-Date.now()); if(el){ const m=Math.floor(rest/60000), s=Math.floor(rest/1000)%60; el.textContent=`${m}:${String(s).padStart(2,'0')}` } if(rest<=0){ clearInterval(klokTimer); uitslag(true) } }
+
+function toon(){
+  const v = st.set[st.i], n = st.set.length, beantwoord = st.antw[st.i];
+  const oef = st.soort==='oefenen' && beantwoord!==null;
+  app.innerHTML = `
+    <div class="balk"><span>Vraag ${st.i+1} van ${n}</span>${st.eind?`<span>Tijd: <span class="klok" id="klok"></span></span>`:''}<button class="licht" id="stop">Stoppen</button></div>
+    <div class="voortgang"><i style="width:${(st.i)/n*100}%"></i></div>
+    <div class="onderwerp">${esc(v.o)}</div>
+    <p class="vraag" id="vraagtekst">${esc(v.v)}</p>
+    <div role="group" aria-label="Antwoorden">${v.volgorde.map((k,idx)=>{
+      let cls=''; if(oef){ if(k===0) cls='goed'; else if(k===beantwoord) cls='fout' }
+      return `<button class="optie ${cls}" data-k="${k}" aria-pressed="${beantwoord===k}" ${oef?'disabled':''}><b>${LETTERS[idx]}</b>${esc(v.a[k])}</button>` }).join('')}</div>
+    ${oef ? `<div class="uitleg ${beantwoord===0?'':'fout'}"><strong>${beantwoord===0?'Goed.':'Niet goed.'}</strong> ${esc(v.u)}</div>` : ''}
+    <div class="rij">${st.i>0 && st.soort==='examen'?'<button class="licht" id="vorige">Vorige</button>':''}
+      <button class="knop" id="volgende" ${beantwoord===null?'disabled style="opacity:.45;cursor:default"':''}>${st.i===n-1?'Klaar, bekijk uitslag':'Volgende vraag'}</button></div>`;
+  if(st.eind) tik();
+  app.querySelectorAll('.optie').forEach(b => b.onclick = () => { st.antw[st.i]=+b.dataset.k; toon() });
+  document.getElementById('volgende').onclick = () => { if(st.antw[st.i]===null) return; if(st.i===n-1) uitslag(false); else { st.i++; toon() } };
+  const vo=document.getElementById('vorige'); if(vo) vo.onclick=()=>{ st.i--; toon() };
+  document.getElementById('stop').onclick = () => { if(confirm('Stoppen? Je antwoorden worden niet bewaard.')) start() };
+  if(beantwoord===null) spreek(v.v+'. '+v.volgorde.map((k,idx)=>LETTERS[idx]+': '+v.a[k]).join('. '));
+  else if(oef) spreek((beantwoord===0?'Goed. ':'Niet goed. ')+v.u);
+  window.scrollTo(0,0);
+}
+
+function uitslag(tijdOp){
+  clearInterval(klokTimer); if('speechSynthesis' in window) speechSynthesis.cancel();
+  const n=st.set.length, goed=st.set.filter((v,i)=>st.antw[i]===0).length, pct=Math.round(goed/n*100);
+  const geslaagd = st.soort==='examen' && CFG.slaaggrens ? goed >= Math.ceil(n*CFG.slaaggrens) : null;
+  const per={}; st.set.forEach((v,i)=>{ per[v.o]=per[v.o]||[0,0]; per[v.o][1]++; if(st.antw[i]===0) per[v.o][0]++ });
+  const d=opslag.lees(); d.pogingen.push({soort:st.soort==='examen'?CFG.examenNaam.toLowerCase():'oefenronde', goed, totaal:n, datum:new Date().toLocaleDateString('nl-NL')}); d.pogingen=d.pogingen.slice(-20); opslag.schrijf(d);
+  const fouten = st.set.map((v,i)=>({v,a:st.antw[i]})).filter(x=>x.a!==0);
+  document.getElementById('onder').hidden=true;
+  app.innerHTML = `
+    <h1>Uitslag</h1>${tijdOp?'<p class="sub">De tijd is op.</p>':''}
+    <div class="kaart"><p class="uitslag">${goed} van ${n}</p><p>${pct}% goed${geslaagd!==null?` · nodig om te slagen: ${Math.ceil(n*CFG.slaaggrens)}`:''}</p>
+    ${geslaagd===null?'':`<span class="label ${geslaagd?'goed':'fout'}">${geslaagd?'Geslaagd voor deze proef':'Nog niet geslaagd'}</span>`}</div>
+    ${document.getElementById('aanbod').innerHTML}<h2>Per onderwerp</h2><div class="kaart"><table>${Object.entries(per).map(([o,[g,t]])=>`<tr><td>${esc(o)}</td><td>${g} / ${t}</td></tr>`).join('')}</table></div>
+    ${fouten.length?`<h2>Deze moet je nog eens bekijken</h2><div class="terug">${fouten.map(x=>`<div class="kaart"><div class="onderwerp">${esc(x.v.o)}</div><p><strong>${esc(x.v.v)}</strong></p><p>Goed antwoord: ${esc(x.v.a[0])}</p>${x.a!==null?`<p style="color:var(--fout)">Jouw antwoord: ${esc(x.v.a[x.a])}</p>`:'<p style="color:var(--fout)">Niet beantwoord</p>'}<p>${esc(x.v.u)}</p></div>`).join('')}</div>`:'<p>Alles goed. Sterk.</p>'}
+    <div class="rij"><button class="knop" id="opnieuw">Terug naar start</button></div>`;
+  document.getElementById('opnieuw').onclick = start; window.scrollTo(0,0);
+}
+start();
+</script>
+<script src="../../tel.js" data-slug="vca" data-teller="https://proeftuin-ideeen.goatcounter.com" data-bronnen="marktplaats,fbgroep,linkedin,reddit,tiktok,mail,forum,meta,google"></script></body>
+</html>

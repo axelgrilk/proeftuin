@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNM oefenen</title>
+<style>
+:root{--accent:#1d4ed8;--accent-zacht:#eaf0fd;--tekst:#1d2329;--grijs:#5b6670;--lijn:#dde2e6;--achter:#f6f7f8;--goed:#1f7a4d;--goed-zacht:#e6f4ec;--fout:#b3261e;--fout-zacht:#fbeaea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--achter);color:var(--tekst);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--lijn)}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.merk{font-weight:700;letter-spacing:-.01em}
+.merk span{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin-right:8px;vertical-align:1px}
+main.wrap{padding:28px 20px 60px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:20px;margin:28px 0 12px}
+p.sub{color:var(--grijs);margin:0 0 24px}
+.kaart{background:#fff;border:1px solid var(--lijn);border-radius:10px;padding:20px;margin-bottom:14px}
+.kaart h3{margin:0 0 4px;font-size:19px}
+.kaart p{margin:0 0 14px;color:var(--grijs);font-size:16px}
+button{font:inherit;cursor:pointer}
+.knop{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:600}
+.knop:focus-visible,.optie:focus-visible,.chip:focus-visible,.licht:focus-visible{outline:3px solid #1d2329;outline-offset:2px}
+.licht{background:#fff;color:var(--tekst);border:1px solid var(--lijn);border-radius:8px;padding:10px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{background:#fff;border:1px solid var(--lijn);border-radius:999px;padding:6px 12px;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--accent-zacht);border-color:var(--accent);color:var(--tekst);font-weight:600}
+.balk{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--grijs);margin-bottom:10px}
+.voortgang{height:6px;background:var(--lijn);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.voortgang i{display:block;height:100%;background:var(--accent)}
+.onderwerp{font-size:14px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.vraag{font-size:21px;font-weight:600;line-height:1.4;margin:0 0 18px}
+.optie{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--lijn);border-radius:10px;padding:14px 16px;margin-bottom:10px;color:var(--tekst)}
+.optie b{display:inline-block;width:28px;color:var(--grijs)}
+.optie[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-zacht)}
+.optie.goed{border-color:var(--goed);background:var(--goed-zacht)}
+.optie.fout{border-color:var(--fout);background:var(--fout-zacht)}
+.uitleg{border-left:4px solid var(--goed);background:#fff;padding:12px 16px;border-radius:0 8px 8px 0;margin:6px 0 18px;font-size:16px}
+.uitleg.fout{border-color:var(--fout)}
+.rij{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.klok{font-variant-numeric:tabular-nums;font-weight:600;color:var(--tekst)}
+.uitslag{font-size:44px;font-weight:700;letter-spacing:-.02em;margin:0}
+.label{display:inline-block;border-radius:6px;padding:3px 10px;font-weight:600;font-size:15px}
+.label.goed{background:var(--goed-zacht);color:var(--goed)}
+.label.fout{background:var(--fout-zacht);color:var(--fout)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:8px 0;border-bottom:1px solid var(--lijn)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.terug{font-size:16px}
+.terug .kaart p{color:var(--tekst)}
+footer.wrap{color:var(--grijs);font-size:14px;padding:8px 20px 40px}
+.verborgen{display:none}
+</style><style>.prijs{font-size:32px;font-weight:700;margin:0}.per{color:var(--grijs);margin:0 0 12px;font-size:15px}[data-prijsblok] .knop{width:100%;padding:15px}[data-prijsblok] p.per{margin-bottom:12px}.na{background:var(--accent-zacht);border-radius:8px;padding:14px;font-size:16px}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header><div class="wrap"><div class="merk"><span></span>KNM oefenen</div><button class="licht" id="voorlees" aria-pressed="false" title="Laat de vraag voorlezen">Voorlezen: uit</button></div></header>
+<main class="wrap" id="app"></main><template id="aanbod"><div class="kaart" data-prijsblok><h3>Meer oefenen? Het volledige pakket</h3><p class="prijs">€ 19,95</p><p class="per">eenmalig, inclusief btw</p><button type="button" class="knop" data-koop>Ik wil dit voor € 19,95</button><div class="na" data-na hidden tabindex="-1"><strong>Eerlijk gezegd: dit is nog niet te koop.</strong><br>Je klik telt anoniem mee. Bij genoeg belangstelling gaan we het maken. Je betaalt niets. We vragen geen gegevens. De 40 gratis vragen blijven gewoon werken.</div></div></template><section class="wrap" id="onder"><div class="kaart" data-prijsblok><h3>Meer oefenen? Het volledige pakket</h3><p class="prijs">€ 19,95</p><p class="per">eenmalig, inclusief btw</p><button type="button" class="knop" data-koop>Ik wil dit voor € 19,95</button><div class="na" data-na hidden tabindex="-1"><strong>Eerlijk gezegd: dit is nog niet te koop.</strong><br>Je klik telt anoniem mee. Bij genoeg belangstelling gaan we het maken. Je betaalt niets. We vragen geen gegevens. De 40 gratis vragen blijven gewoon werken.</div></div></section>
+<footer class="wrap"><p>Eigen oefenvragen, geen officiële examenvragen. Nog niet door een docent nagekeken. Niet verbonden aan DUO.</p><p>Dit is een onafhankelijke proef om te zien of er vraag naar is.</p><p>We tellen anoniem bezoeken en klikken (GoatCounter). Geen cookies, geen namen, geen e-mailadressen.</p></footer>
+<script>
+const CFG = {"sleutel": "knm-oefen-v1", "kop": "Oefen voor het KNM-examen", "intro": "40 gratis vragen over werk, wonen, zorg, school, de wet en de geschiedenis van Nederland.", "examenNaam": "Oefentoets", "examenUitleg": "Alle vragen door elkaar, zonder tijd. Aan het eind zie je wat je nog moet oefenen.", "examenVragen": 40, "examenMinuten": 0, "slaaggrens": 0};
+const VRAGEN = [{"o": "Werk en inkomen", "v": "Je bent ziek en kunt niet werken. Wat moet je doen?", "a": ["Je werkgever zo snel mogelijk bellen, liefst voor je werk begint", "Niets, je gaat gewoon morgen weer", "Een bericht sturen aan een collega"], "u": "In Nederland meld je je ziek bij je werkgever. Doe dat op tijd, meestal voor het begin van je werkdag. Volg de regels van je bedrijf."}, {"o": "Werk en inkomen", "v": "Wat is het minimumloon?", "a": ["Het laagste loon dat een werkgever volgens de wet mag betalen", "Het loon dat je krijgt als je geen werk hebt", "Een extra bedrag in de zomer"], "u": "Het minimumloon staat in de wet. Een werkgever mag niet minder betalen. Het bedrag verandert meestal twee keer per jaar."}, {"o": "Werk en inkomen", "v": "Je hebt je baan verloren. Bij welke instantie vraag je een WW-uitkering aan?", "a": ["Het UWV", "De Belastingdienst", "De huisarts"], "u": "Het UWV regelt de WW-uitkering. Je moet de uitkering zelf aanvragen."}, {"o": "Werk en inkomen", "v": "Wat is vakantiegeld?", "a": ["Extra geld van je werkgever, meestal in mei of juni", "Geld dat je zelf betaalt voor een reis", "Geld van de gemeente voor een vakantie"], "u": "Werknemers krijgen vakantiegeld: minstens 8 procent van het brutoloon. De meeste werkgevers betalen het in mei of juni."}, {"o": "Werk en inkomen", "v": "Wat staat er in een arbeidscontract?", "a": ["Afspraken over je werk, zoals je loon, je uren en hoe lang het contract duurt", "Je medische gegevens", "De namen van je collega's"], "u": "Een arbeidscontract is een afspraak tussen jou en je werkgever. Lees het goed voor je tekent."}, {"o": "Omgangsvormen", "v": "Je hebt om 10 uur een afspraak bij de gemeente. Wat is in Nederland normaal?", "a": ["Op tijd komen, of bellen als je later bent", "Een half uur later komen is geen probleem", "Niet komen en ook niet bellen"], "u": "In Nederland vinden mensen op tijd komen belangrijk. Kun je niet of ben je te laat, dan laat je het weten."}, {"o": "Omgangsvormen", "v": "Je buurman maakt 's nachts veel lawaai. Wat doe je eerst?", "a": ["Rustig met hem praten", "Meteen 112 bellen", "Zelf ook lawaai maken"], "u": "Bij overlast praat je eerst rustig met de buren. Helpt dat niet, dan kun je buurtbemiddeling vragen."}, {"o": "Omgangsvormen", "v": "Een vrouw en een man hebben hetzelfde werk. Wat zegt de wet over hun loon?", "a": ["Ze moeten hetzelfde loon krijgen", "De man mag meer krijgen", "De werkgever mag dat zelf kiezen"], "u": "Mannen en vrouwen zijn in Nederland gelijk. Voor hetzelfde werk krijgen ze hetzelfde loon."}, {"o": "Omgangsvormen", "v": "Wat staat er in artikel 1 van de Grondwet?", "a": ["Iedereen moet gelijk worden behandeld en discriminatie is verboden", "Iedereen moet Nederlands spreken", "De koning maakt alle wetten"], "u": "Artikel 1 zegt: iedereen in Nederland wordt in gelijke gevallen gelijk behandeld. Discriminatie is niet toegestaan."}, {"o": "Omgangsvormen", "v": "Wie kiest met wie een vrouw trouwt?", "a": ["De vrouw zelf", "Haar vader", "Haar familie samen"], "u": "In Nederland kiest iedereen zelf of en met wie hij of zij trouwt. Iemand dwingen om te trouwen is strafbaar."}, {"o": "Omgangsvormen", "v": "Mag een vrouw in Nederland zelf werken en een eigen bankrekening hebben?", "a": ["Ja, dat mag zonder toestemming van haar man", "Alleen als haar man het goed vindt", "Nee, dat mag niet"], "u": "Vrouwen en mannen beslissen in Nederland zelf over hun werk, hun geld en hun leven."}, {"o": "Wonen", "v": "Je gaat verhuizen naar een andere gemeente. Wat moet je doen?", "a": ["Je nieuwe adres doorgeven aan de nieuwe gemeente", "Niets, dat gaat vanzelf", "Een brief sturen aan de koning"], "u": "Bij een verhuizing geef je je nieuwe adres door aan de gemeente waar je gaat wonen. Doe dat op tijd: uiterlijk 5 dagen na de verhuizing."}, {"o": "Wonen", "v": "Je huurt een woning. Er is een probleem met de verwarming. Wie moet dat meestal repareren?", "a": ["De verhuurder", "Jijzelf", "De gemeente"], "u": "Grote reparaties, zoals aan de verwarming, zijn meestal voor de verhuurder. Kleine reparaties zijn vaak voor de huurder."}, {"o": "Wonen", "v": "Waarom scheiden mensen in Nederland hun afval?", "a": ["Zodat papier, plastic, glas en gft opnieuw gebruikt kunnen worden", "Omdat de vuilniszak anders te zwaar is", "Dat is alleen een gewoonte, het is niet nodig"], "u": "Gescheiden afval kan opnieuw worden gebruikt. Je gemeente vertelt welke bak voor welk afval is."}, {"o": "Wonen", "v": "Je hebt een laag inkomen en betaalt huur. Welke hulp kun je misschien krijgen?", "a": ["Huurtoeslag via de Belastingdienst", "Gratis huur van de gemeente", "Geld van je buren"], "u": "Met een laag inkomen kun je misschien huurtoeslag krijgen. Je vraagt dat aan bij de Belastingdienst (Toeslagen)."}, {"o": "Wonen", "v": "Wat heb je nodig om veilig in te loggen op websites van de overheid?", "a": ["DigiD", "Je bankpas", "Je rijbewijs"], "u": "Met DigiD log je in bij de overheid, bijvoorbeeld bij de Belastingdienst of de gemeente. Geef je DigiD nooit aan iemand anders."}, {"o": "Gezondheid", "v": "Je bent ziek maar het is geen spoed. Naar wie ga je eerst?", "a": ["De huisarts", "Het ziekenhuis", "De apotheek voor een operatie"], "u": "In Nederland ga je eerst naar de huisarts. De huisarts stuurt je door naar het ziekenhuis als dat nodig is."}, {"o": "Gezondheid", "v": "Je hebt 's nachts dringend een dokter nodig maar het is geen levensgevaar. Wie bel je?", "a": ["De huisartsenpost", "De gemeente", "Je werkgever"], "u": "Buiten kantooruren bel je de huisartsenpost. Bij levensgevaar bel je 112."}, {"o": "Gezondheid", "v": "Vanaf welke leeftijd moet je zelf een basisverzekering voor zorg hebben?", "a": ["Vanaf 18 jaar", "Vanaf 12 jaar", "Vanaf 65 jaar"], "u": "Iedereen die in Nederland woont, moet vanaf 18 jaar een basisverzekering hebben. Kinderen tot 18 jaar zijn gratis meeverzekerd bij een ouder."}, {"o": "Gezondheid", "v": "De huisarts geeft je een recept voor medicijnen. Waar haal je de medicijnen?", "a": ["Bij de apotheek", "Bij de gemeente", "Bij het consultatiebureau"], "u": "Met een recept haal je medicijnen bij de apotheek. De apotheker legt uit hoe je ze moet gebruiken."}, {"o": "Gezondheid", "v": "Wat doet het consultatiebureau?", "a": ["Het controleert de groei en gezondheid van baby's en jonge kinderen", "Het geeft medicijnen voor volwassenen", "Het regelt je zorgverzekering"], "u": "Op het consultatiebureau worden baby's en kinderen tot 4 jaar gewogen en gemeten. Ze krijgen daar ook vaccinaties."}, {"o": "Gezondheid", "v": "Je hebt een laag inkomen. Welke hulp kun je misschien krijgen voor je zorgverzekering?", "a": ["Zorgtoeslag", "Kinderbijslag", "Vakantiegeld"], "u": "Zorgtoeslag is een bijdrage voor de kosten van je zorgverzekering. Je vraagt het aan bij de Belastingdienst (Toeslagen)."}, {"o": "Onderwijs", "v": "Vanaf welke leeftijd moet een kind naar school (leerplicht)?", "a": ["Vanaf 5 jaar", "Vanaf 7 jaar", "Vanaf 3 jaar"], "u": "Kinderen zijn leerplichtig vanaf 5 jaar. De meeste kinderen gaan al met 4 jaar naar de basisschool."}, {"o": "Onderwijs", "v": "Een jongere is 17 en heeft nog geen diploma op mbo-2-niveau of hoger. Wat geldt?", "a": ["Hij moet naar school tot hij 18 is of een startkwalificatie heeft", "Hij mag stoppen met school", "Hij moet altijd tot zijn 21e naar school"], "u": "Dit heet de kwalificatieplicht: tot 18 jaar naar school, tenzij je al een startkwalificatie hebt (havo, vwo of mbo-2)."}, {"o": "Onderwijs", "v": "Wat krijgt een kind in groep 8 van de basisschool?", "a": ["Een schooladvies voor de middelbare school", "Een rijbewijs", "Een diploma van de universiteit"], "u": "In groep 8 geeft de school een advies: bijvoorbeeld vmbo, havo of vwo. Ouders praten daarover met de leerkracht."}, {"o": "Onderwijs", "v": "De school nodigt je uit voor een tienminutengesprek. Wat is dat?", "a": ["Een kort gesprek met de leerkracht over hoe het gaat met je kind", "Een examen voor ouders", "Een feest op school"], "u": "Ouders en school praten samen over het kind. In Nederland vinden scholen het belangrijk dat ouders meedoen."}, {"o": "Onderwijs", "v": "Wat zegt de wet over slaan als straf voor een kind?", "a": ["Het is verboden", "Het mag als het kind niet luistert", "Het mag alleen thuis"], "u": "In Nederland mogen ouders hun kinderen niet slaan. Zorgen over geweld in een gezin kun je melden bij Veilig Thuis: 0800-2000."}, {"o": "Staatsinrichting", "v": "Hoeveel leden heeft de Tweede Kamer?", "a": ["150", "75", "12"], "u": "De Tweede Kamer heeft 150 leden. Zij worden gekozen bij verkiezingen, meestal eens in de vier jaar."}, {"o": "Staatsinrichting", "v": "Wie maken samen de wetten in Nederland?", "a": ["De regering en het parlement (Tweede en Eerste Kamer)", "De koning alleen", "De burgemeester"], "u": "De regering en het parlement maken samen de wetten. De koning ondertekent ze maar de ministers zijn verantwoordelijk."}, {"o": "Staatsinrichting", "v": "Wat betekent vrijheid van meningsuiting?", "a": ["Je mag zeggen wat je denkt, zolang je je aan de wet houdt", "Je mag alles zeggen, ook bedreigingen", "Alleen politici mogen hun mening geven"], "u": "Iedereen mag zijn mening geven. Bedreigen, oproepen tot geweld en discrimineren mag niet."}, {"o": "Staatsinrichting", "v": "Wie kiest de gemeenteraad?", "a": ["De inwoners van de gemeente bij de gemeenteraadsverkiezingen", "De koning", "De burgemeester"], "u": "De inwoners kiezen de gemeenteraad. Ook mensen zonder Nederlands paspoort mogen vaak meestemmen als ze lang genoeg in Nederland wonen."}, {"o": "Staatsinrichting", "v": "Je wordt bedreigd maar er is geen direct gevaar. Welk nummer bel je?", "a": ["0900-8844 (politie, geen spoed)", "112", "0800-2000"], "u": "0900-8844 is het nummer van de politie als het geen spoed is. Bij direct gevaar bel je 112."}, {"o": "Staatsinrichting", "v": "Wat doet een rechter?", "a": ["Hij of zij beslist onafhankelijk bij een conflict of misdaad", "Hij of zij maakt nieuwe wetten", "Hij of zij int de belasting"], "u": "Rechters zijn onafhankelijk. Ze beslissen volgens de wet, niet volgens wat de regering wil."}, {"o": "Geschiedenis", "v": "Wat gebeurt er op 4 mei om 20.00 uur?", "a": ["Twee minuten stilte om de doden van oorlogen te herdenken", "Een groot vuurwerk", "De winkels gaan open"], "u": "Op 4 mei is de Nationale Dodenherdenking. Om 20.00 uur zijn mensen in heel Nederland twee minuten stil."}, {"o": "Geschiedenis", "v": "Wat vieren we op 5 mei?", "a": ["Bevrijdingsdag: het einde van de Duitse bezetting in 1945", "De verjaardag van de koning", "Het begin van de zomer"], "u": "Op 5 mei 1945 was Nederland weer vrij. Op Bevrijdingsdag vieren we vrijheid."}, {"o": "Geschiedenis", "v": "Wat was de Holocaust?", "a": ["De moord op miljoenen Joden en andere groepen door nazi-Duitsland", "Een grote overstroming in Zeeland", "Een oorlog tussen Nederland en Spanje"], "u": "Tijdens de Tweede Wereldoorlog vermoordden de nazi's ongeveer zes miljoen Joden. Uit Nederland werden ruim 100.000 Joden weggevoerd en vermoord."}, {"o": "Geschiedenis", "v": "Wat was kamp Westerbork in de Tweede Wereldoorlog?", "a": ["Een doorgangskamp: vanaf daar werden Joden naar vernietigingskampen gebracht", "Een vakantiepark", "Een ziekenhuis voor soldaten"], "u": "Vanuit Westerbork in Drenthe gingen treinen naar kampen als Auschwitz en Sobibor. Nu is het een herinneringscentrum."}, {"o": "Geschiedenis", "v": "Wie was Anne Frank?", "a": ["Een Joods meisje dat zich in Amsterdam verstopte en een dagboek schreef", "De eerste vrouwelijke minister", "Een koningin van Nederland"], "u": "Anne Frank zat met haar familie ondergedoken in Amsterdam. Ze werden verraden. Anne stierf in 1945 in kamp Bergen-Belsen. Haar dagboek is wereldberoemd."}, {"o": "Geschiedenis", "v": "Waarom zijn dijken belangrijk in Nederland?", "a": ["Een groot deel van Nederland ligt onder zeeniveau", "Ze zijn alleen voor fietspaden", "Ze houden de wind tegen"], "u": "Zonder dijken en duinen zou een groot deel van het land onder water staan. Na de Watersnoodramp van 1953 kwamen de Deltawerken."}, {"o": "Geschiedenis", "v": "Wanneer is Koningsdag?", "a": ["Op 27 april", "Op 5 mei", "Op 25 december"], "u": "Koningsdag is de verjaardag van koning Willem-Alexander. Valt 27 april op een zondag, dan vieren we het op zaterdag 26 april."}];
+const app = document.getElementById('app');
+let st = null, klokTimer = null, voorlezen = false;
+const ONDERWERPEN = [...new Set(VRAGEN.map(v => v.o))];
+const LETTERS = ['A','B','C','D'];
+const opslag = {
+  lees(){ try { return JSON.parse(localStorage.getItem(CFG.sleutel)) || {pogingen:[]} } catch(e){ return {pogingen:[]} } },
+  schrijf(d){ try { localStorage.setItem(CFG.sleutel, JSON.stringify(d)) } catch(e){} }
+};
+function hussel(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a }
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) }
+function spreek(t){ if(!voorlezen || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='nl-NL'; u.rate=.92; speechSynthesis.speak(u) }
+document.getElementById('voorlees').onclick = e => { voorlezen=!voorlezen; e.target.setAttribute('aria-pressed', voorlezen); e.target.textContent='Voorlezen: '+(voorlezen?'aan':'uit'); if(!voorlezen && 'speechSynthesis' in window) speechSynthesis.cancel() };
+
+function start(){
+  document.getElementById('onder').hidden=false;
+  clearInterval(klokTimer);
+  const d = opslag.lees(); const laatste = d.pogingen.slice(-1)[0];
+  let gekozen = new Set(ONDERWERPEN);
+  app.innerHTML = `
+    <h1>${CFG.kop}</h1><p class="sub">${CFG.intro}</p>
+    <div class="kaart"><h3>${CFG.examenNaam}</h3><p>${CFG.examenUitleg}</p><button class="knop" id="examen">Start ${CFG.examenNaam.toLowerCase()}</button></div>
+    <div class="kaart"><h3>Oefenen per onderwerp</h3><p>Na elke vraag zie je meteen het goede antwoord met uitleg.</p>
+      <div class="chips" id="chips">${ONDERWERPEN.map(o=>`<button class="chip" aria-pressed="true" data-o="${esc(o)}">${esc(o)} (${VRAGEN.filter(v=>v.o===o).length})</button>`).join('')}</div>
+      <button class="knop" id="oefen">Start met oefenen</button></div>
+    ${laatste ? `<p class="sub">Laatste ${esc(laatste.soort)}: ${laatste.goed} van ${laatste.totaal} goed (${laatste.datum}).</p>` : ''}`;
+  app.querySelectorAll('.chip').forEach(c => c.onclick = () => { const o=c.dataset.o; if(gekozen.has(o)){ if(gekozen.size>1){ gekozen.delete(o); c.setAttribute('aria-pressed','false') } } else { gekozen.add(o); c.setAttribute('aria-pressed','true') } });
+  document.getElementById('examen').onclick = () => begin('examen', VRAGEN);
+  document.getElementById('oefen').onclick = () => begin('oefenen', VRAGEN.filter(v=>gekozen.has(v.o)));
+}
+
+function begin(soort, bron){
+  const set = hussel(bron).slice(0, soort==='examen' ? CFG.examenVragen : bron.length).map(v => {
+    const volgorde = hussel([0,1,2].slice(0, v.a.length));
+    return {...v, volgorde};
+  });
+  st = {soort, set, i:0, antw:Array(set.length).fill(null), eind: soort==='examen' && CFG.examenMinuten ? Date.now()+CFG.examenMinuten*60000 : null};
+  if(st.eind){ klokTimer = setInterval(tik, 1000) }
+  toon();
+}
+function tik(){ const el=document.getElementById('klok'); const rest=Math.max(0, st.eind-Date.now()); if(el){ const m=Math.floor(rest/60000), s=Math.floor(rest/1000)%60; el.textContent=`${m}:${String(s).padStart(2,'0')}` } if(rest<=0){ clearInterval(klokTimer); uitslag(true) } }
+
+function toon(){
+  const v = st.set[st.i], n = st.set.length, beantwoord = st.antw[st.i];
+  const oef = st.soort==='oefenen' && beantwoord!==null;
+  app.innerHTML = `
+    <div class="balk"><span>Vraag ${st.i+1} van ${n}</span>${st.eind?`<span>Tijd: <span class="klok" id="klok"></span></span>`:''}<button class="licht" id="stop">Stoppen</button></div>
+    <div class="voortgang"><i style="width:${(st.i)/n*100}%"></i></div>
+    <div class="onderwerp">${esc(v.o)}</div>
+    <p class="vraag" id="vraagtekst">${esc(v.v)}</p>
+    <div role="group" aria-label="Antwoorden">${v.volgorde.map((k,idx)=>{
+      let cls=''; if(oef){ if(k===0) cls='goed'; else if(k===beantwoord) cls='fout' }
+      return `<button class="optie ${cls}" data-k="${k}" aria-pressed="${beantwoord===k}" ${oef?'disabled':''}><b>${LETTERS[idx]}</b>${esc(v.a[k])}</button>` }).join('')}</div>
+    ${oef ? `<div class="uitleg ${beantwoord===0?'':'fout'}"><strong>${beantwoord===0?'Goed.':'Niet goed.'}</strong> ${esc(v.u)}</div>` : ''}
+    <div class="rij">${st.i>0 && st.soort==='examen'?'<button class="licht" id="vorige">Vorige</button>':''}
+      <button class="knop" id="volgende" ${beantwoord===null?'disabled style="opacity:.45;cursor:default"':''}>${st.i===n-1?'Klaar, bekijk uitslag':'Volgende vraag'}</button></div>`;
+  if(st.eind) tik();
+  app.querySelectorAll('.optie').forEach(b => b.onclick = () => { st.antw[st.i]=+b.dataset.k; toon() });
+  document.getElementById('volgende').onclick = () => { if(st.antw[st.i]===null) return; if(st.i===n-1) uitslag(false); else { st.i++; toon() } };
+  const vo=document.getElementById('vorige'); if(vo) vo.onclick=()=>{ st.i--; toon() };
+  document.getElementById('stop').onclick = () => { if(confirm('Stoppen? Je antwoorden worden niet bewaard.')) start() };
+  if(beantwoord===null) spreek(v.v+'. '+v.volgorde.map((k,idx)=>LETTERS[idx]+': '+v.a[k]).join('. '));
+  else if(oef) spreek((beantwoord===0?'Goed. ':'Niet goed. ')+v.u);
+  window.scrollTo(0,0);
+}
+
+function uitslag(tijdOp){
+  clearInterval(klokTimer); if('speechSynthesis' in window) speechSynthesis.cancel();
+  const n=st.set.length, goed=st.set.filter((v,i)=>st.antw[i]===0).length, pct=Math.round(goed/n*100);
+  const geslaagd = st.soort==='examen' && CFG.slaaggrens ? goed >= Math.ceil(n*CFG.slaaggrens) : null;
+  const per={}; st.set.forEach((v,i)=>{ per[v.o]=per[v.o]||[0,0]; per[v.o][1]++; if(st.antw[i]===0) per[v.o][0]++ });
+  const d=opslag.lees(); d.pogingen.push({soort:st.soort==='examen'?CFG.examenNaam.toLowerCase():'oefenronde', goed, totaal:n, datum:new Date().toLocaleDateString('nl-NL')}); d.pogingen=d.pogingen.slice(-20); opslag.schrijf(d);
+  const fouten = st.set.map((v,i)=>({v,a:st.antw[i]})).filter(x=>x.a!==0);
+  document.getElementById('onder').hidden=true;
+  app.innerHTML = `
+    <h1>Uitslag</h1>${tijdOp?'<p class="sub">De tijd is op.</p>':''}
+    <div class="kaart"><p class="uitslag">${goed} van ${n}</p><p>${pct}% goed${geslaagd!==null?` · nodig om te slagen: ${Math.ceil(n*CFG.slaaggrens)}`:''}</p>
+    ${geslaagd===null?'':`<span class="label ${geslaagd?'goed':'fout'}">${geslaagd?'Geslaagd voor deze proef':'Nog niet geslaagd'}</span>`}</div>
+    ${document.getElementById('aanbod').innerHTML}<h2>Per onderwerp</h2><div class="kaart"><table>${Object.entries(per).map(([o,[g,t]])=>`<tr><td>${esc(o)}</td><td>${g} / ${t}</td></tr>`).join('')}</table></div>
+    ${fouten.length?`<h2>Deze moet je nog eens bekijken</h2><div class="terug">${fouten.map(x=>`<div class="kaart"><div class="onderwerp">${esc(x.v.o)}</div><p><strong>${esc(x.v.v)}</strong></p><p>Goed antwoord: ${esc(x.v.a[0])}</p>${x.a!==null?`<p style="color:var(--fout)">Jouw antwoord: ${esc(x.v.a[x.a])}</p>`:'<p style="color:var(--fout)">Niet beantwoord</p>'}<p>${esc(x.v.u)}</p></div>`).join('')}</div>`:'<p>Alles goed. Sterk.</p>'}
+    <div class="rij"><button class="knop" id="opnieuw">Terug naar start</button></div>`;
+  document.getElementById('opnieuw').onclick = start; window.scrollTo(0,0);
+}
+start();
+</script>
+<script src="../../tel.js" data-slug="knm" data-teller="https://proeftuin-ideeen.goatcounter.com" data-bronnen="marktplaats,fbgroep,linkedin,reddit,tiktok,mail,forum,meta,google"></script></body>
+</html>
